@@ -1,0 +1,18 @@
+# Kepiai — static export (Next.js output: "export")
+# Drop this in public_html alongside index.html, about/, pricing/, _next/, etc.
+
+# Serve the exported 404 page for missing routes
+ErrorDocument 404 /404.html
+
+# Default document
+DirectoryIndex index.html
+
+# Long-cache immutable build assets (hashed filenames)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
