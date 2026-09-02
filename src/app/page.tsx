@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
-import { WhatKepiaiReplaces } from "@/components/home/what-kepiai-replaces";
-import { Products } from "@/components/home/products";
-import { WhoItsFor } from "@/components/home/who-its-for";
-import { QuizInvite } from "@/components/home/quiz-invite";
+import { Solutions } from "@/components/home/solutions";
+import { Closing } from "@/components/home/closing";
 
 export const metadata: Metadata = {
-  title: "Kepiai — Chill. We've got the metrics.",
+  title: "Kepiai — Automated social analytics in capybara mode",
   description:
-    "Every platform hands you numbers. Kepiai hands you the reason behind them — performance, content, audience, and campaigns, unified into one workspace that turns days of reporting into minutes.",
+    "Data is scattered, and it is stressing everyone out. Kepiai unifies channels, content, audience, campaigns, community, and competitors into automated, presentation-ready reports.",
   openGraph: {
-    title: "Kepiai — Chill. We've got the metrics.",
+    title: "Kepiai — Automated social analytics in capybara mode",
     description:
-      "Every platform hands you numbers. Kepiai hands you the reason behind them — performance, content, audience, and campaigns, unified into one workspace that turns days of reporting into minutes.",
+      "Data is scattered, and it is stressing everyone out. Kepiai unifies channels, content, audience, campaigns, community, and competitors into automated, presentation-ready reports.",
     url: "https://kepiai.com",
     siteName: "Kepiai",
     type: "website",
@@ -24,10 +22,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <WhatKepiaiReplaces />
-      <Products />
-      <WhoItsFor />
-      <QuizInvite />
+      <Solutions />
+      <Closing />
     </>
   );
 }

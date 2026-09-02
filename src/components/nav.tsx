@@ -30,8 +30,8 @@ export function Nav() {
     getScrollServerSnapshot
   );
 
-  // /pricing is an all-light page from top to bottom (per AGENTS.md), so it starts solid
-  const isLightRoute = pathname === "/pricing";
+  // Routes with light background at top start solid so nav text is visible
+  const isLightRoute = pathname !== "/";
   const isSolid = isScrolled || isLightRoute;
 
   // Close mobile menu on Escape key
@@ -46,7 +46,7 @@ export function Nav() {
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { label: "Product", href: "/#products" },
+    { label: "Solutions", href: "/#products" },
     { label: "Pricing", href: "/pricing" },
     { label: "About Us", href: "/about" },
   ];
@@ -108,11 +108,11 @@ export function Nav() {
         {/* Desktop CTA with Button component */}
         <div className="hidden md:block">
           <Button
-            href="#demo"
+            href="mailto:halo@kepiai.co"
             variant={isSolid ? "outline-light" : "outline-dark"}
-            className="!py-2.5 !px-5 text-sm !font-bold"
+            className="nav-cta !py-2.5 !px-5 text-sm !font-bold"
           >
-            Book a Demo
+            Talk to us
           </Button>
         </div>
 
@@ -173,12 +173,12 @@ export function Nav() {
             </Link>
           ))}
           <Button
-            href="#demo"
+            href="mailto:halo@kepiai.co"
             variant="outline-light"
             className="w-full justify-center mt-2"
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            Book a Demo
+            Talk to us
           </Button>
         </div>
       )}

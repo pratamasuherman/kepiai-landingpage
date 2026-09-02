@@ -109,20 +109,17 @@ export function Hero() {
           }
           className="will-change-[transform,opacity]"
         >
-          <p className="font-mono text-cyan text-[11px] tracking-[0.08em] uppercase mb-6">
-            Social analytics · made legible
-          </p>
-          <h1 className="font-sora font-extrabold text-[42px] leading-[1.06] sm:text-[52px] md:text-[60px] mb-6">
-            Chill.
-            <br />
-            We&apos;ve got the metrics.
+          <h1 className="font-sora font-extrabold text-[36px] leading-[1.08] sm:text-[46px] md:text-[54px] mb-6">
+            Automated social analytics in capybara mode, built for your KPI.
           </h1>
-          <p className="text-paper/80 text-[16px] md:text-[17px] leading-relaxed max-w-[440px] mb-9">
-            Every platform hands you numbers. Kepiai hands you the reason behind
-            them — performance, content, audience, and campaigns, unified into one
-            workspace that turns days of reporting into minutes.
+          <p className="text-paper/80 text-[16px] md:text-[17px] leading-relaxed max-w-[460px] mb-9">
+            Data is scattered, and it is stressing everyone out. Instagram in one
+            export, TikTok in another, all of it pasted into a sheet somebody has
+            to clean first. And once it is clean, the real job has not even started:
+            what moved, why, and how to get it presentable by Monday. Kepiai takes
+            that off your mind.
           </p>
-          <div className="flex flex-wrap gap-4 mb-6">
+          <div className="flex flex-wrap gap-4">
             <Button href="#products" variant="primary">
               Explore Kepiai
               <svg
@@ -140,13 +137,10 @@ export function Hero() {
                 <polyline points="12 5 19 12 12 19" />
               </svg>
             </Button>
-            <Button href="#demo" variant="outline-dark">
-              Book a Demo
+            <Button href="mailto:halo@kepiai.co" variant="outline-dark">
+              Talk to us
             </Button>
           </div>
-          <p className="font-mono text-paper/70 text-[11px] tracking-[0.08em] uppercase">
-            Less assembling. More understanding.
-          </p>
         </motion.div>
 
         {/* Right Column — Hero Stage Visual */}

@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { pricingHeader } from "@/data/pricing";
 import { Reveal } from "@/components/reveal";
-import { QuizCallout } from "@/components/pricing/quiz-callout";
+import { Button } from "@/components/ui/button";
 import { PricingMatrixDesktop } from "@/components/pricing/pricing-matrix-desktop";
 import { PricingMatrixTablet } from "@/components/pricing/pricing-matrix-tablet";
 import { PricingMatrixMobile } from "@/components/pricing/pricing-matrix-mobile";
 import { PricingFAQ } from "@/components/pricing/pricing-faq";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Pricing — Simple plans. Add only what you need.",
   description:
-    "Explore transparent 4x3 modular combinations of Performance Intelligence and Report Generator.",
+    "Every plan includes Performance and Report. Pick your plan, then add what your team needs. Onboarding and template setup are free with every plan.",
   openGraph: {
     title: "Pricing | Kepiai",
     description:
-      "Explore transparent 4x3 modular combinations of Performance Intelligence and Report Generator.",
+      "Every plan includes Performance and Report. Pick your plan, then add what your team needs. Onboarding and template setup are free with every plan.",
     url: "https://kepiai.com/pricing",
     siteName: "Kepiai",
     type: "website",
@@ -35,14 +35,14 @@ export default function PricingPage() {
             <h1 className="font-sora font-extrabold text-navy text-[36px] md:text-[48px] leading-[1.1] mb-5">
               {pricingHeader.title}
             </h1>
-            <p className="text-ink/70 text-[16px] md:text-[17px] leading-relaxed">
+            <p className="text-ink/70 text-[16px] md:text-[17px] leading-relaxed mb-8">
               {pricingHeader.subhead}
             </p>
+            <Button href="mailto:halo@kepiai.co" variant="primary">
+              Talk to us
+            </Button>
           </Reveal>
         </div>
-
-        {/* Persistent Quiz Affordance Callout */}
-        <QuizCallout />
 
         {/* 3 Responsive Matrix Modes */}
         <Reveal>

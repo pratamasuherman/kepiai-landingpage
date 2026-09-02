@@ -26,12 +26,11 @@ export interface PricingFAQ {
   answer: string;
 }
 
-/* TODO: copy — Header block copy */
 export const pricingHeader = {
-  eyebrow: "Transparent combinations",
-  title: "Simple, modular pricing.",
+  eyebrow: "Pricing",
+  title: "Simple plans. Add only what you need.",
   subhead:
-    "Choose your Performance Intelligence tier, then pair it with the Report Generator support level that fits your team's workflow.",
+    "Every plan includes Performance and Report. Pick your plan, then add what your team needs. Onboarding and template setup are free with every plan.",
 };
 
 /* TODO: copy — Performance tier definitions */
