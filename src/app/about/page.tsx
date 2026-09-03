@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: "About Us | Kepiai",
     description:
       "The story behind Kepiai — built by strategists, analysts, and data engineers for 2 a.m., so nobody has to be there again.",
-    url: "https://kepiai.com/about",
+    url: "/about",
     siteName: "Kepiai",
     type: "website",
     locale: "id_ID",

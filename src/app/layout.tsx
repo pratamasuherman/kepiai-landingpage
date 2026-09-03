@@ -4,6 +4,8 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import "./globals.css";
 
+import { SITE_URL } from "@/lib/site";
+
 const sora = Sora({
   subsets: ["latin"],
   weight: ["700", "800"],
@@ -26,13 +28,14 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kepiai.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Kepiai — Chill. We've got the metrics.",
     template: "%s | Kepiai",
   },
   description:
     "Kepiai unifies your performance, content, audience, and campaign data into one intelligent workspace — turning days of reporting into minutes.",
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: "/capybara-mark.png",
     apple: "/capybara-mark.png",

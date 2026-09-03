@@ -8,7 +8,9 @@ import {
   useTransform,
   useReducedMotion,
   useMotionTemplate,
+  MotionValue,
 } from "framer-motion";
+import { easeOutExpo } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 
 function subscribePointerFine(callback: () => void) {
@@ -27,6 +29,333 @@ function getPointerFineServerSnapshot() {
   return false;
 }
 
+interface ConvergingPieceConfig {
+  id: string;
+  src: string;
+  style: {
+    left: string;
+    top: string;
+    width: string;
+    height: string;
+  };
+  delay: number;
+  bobDuration: number;
+  bobDistance: number;
+  target: {
+    x: string;
+    y: string;
+    scale: number;
+    endScroll: number;
+    fadeStartScroll: number;
+    fadeEndScroll: number;
+  };
+}
+
+// Five converging pieces targeting the center of the dashboard
+const CONVERGING_PIECES: ConvergingPieceConfig[] = [
+  {
+    id: "glyph",
+    src: "/hero/glyph.webp",
+    style: {
+      left: "40.0%",
+      top: "4.54%",
+      width: "20.5%",
+      height: "19.3%",
+    },
+    delay: 0.12,
+    bobDuration: 2.3,
+    bobDistance: 3,
+    target: {
+      x: "8%",
+      y: "132%",
+      scale: 0.35,
+      endScroll: 0.48,
+      fadeStartScroll: 0.36,
+      fadeEndScroll: 0.5,
+    },
+  },
+  {
+    id: "panel-performance",
+    src: "/hero/panel-performance.webp",
+    style: {
+      left: "10.7%",
+      top: "12.72%",
+      width: "22.1%",
+      height: "14.53%",
+    },
+    delay: 0.24,
+    bobDuration: 2.8,
+    bobDistance: 3.5,
+    target: {
+      x: "136%",
+      y: "135%",
+      scale: 0.36,
+      endScroll: 0.52,
+      fadeStartScroll: 0.38,
+      fadeEndScroll: 0.54,
+    },
+  },
+  {
+    id: "panel-content",
+    src: "/hero/panel-content.webp",
+    style: {
+      left: "68.0%",
+      top: "14.0%",
+      width: "21.84%",
+      height: "15.9%",
+    },
+    delay: 0.36,
+    bobDuration: 3.2,
+    bobDistance: 3,
+    target: {
+      x: "-124%",
+      y: "111%",
+      scale: 0.36,
+      endScroll: 0.46,
+      fadeStartScroll: 0.34,
+      fadeEndScroll: 0.48,
+    },
+  },
+  {
+    id: "panel-audience",
+    src: "/hero/panel-audience.webp",
+    style: {
+      left: "3.12%",
+      top: "34.07%",
+      width: "22.28%",
+      height: "18.93%",
+    },
+    delay: 0.6,
+    bobDuration: 2.9,
+    bobDistance: 3.5,
+    target: {
+      x: "169%",
+      y: "-21%",
+      scale: 0.38,
+      endScroll: 0.58,
+      fadeStartScroll: 0.42,
+      fadeEndScroll: 0.6,
+    },
+  },
+  {
+    id: "panel-campaigns",
+    src: "/hero/panel-campaigns.webp",
+    style: {
+      left: "71.75%",
+      top: "33.91%",
+      width: "25.4%",
+      height: "13.63%",
+    },
+    delay: 0.72,
+    bobDuration: 3.4,
+    bobDistance: 3,
+    target: {
+      x: "-128%",
+      y: "-8%",
+      scale: 0.38,
+      endScroll: 0.54,
+      fadeStartScroll: 0.4,
+      fadeEndScroll: 0.56,
+    },
+  },
+];
+
+function HeroConvergingPieceItem({
+  piece,
+  scrollYProgress,
+  shouldReduceMotion,
+}: {
+  piece: ConvergingPieceConfig;
+  scrollYProgress: MotionValue<number>;
+  shouldReduceMotion: boolean | null;
+}) {
+  // Continuous scroll-scrubbed convergence transforms toward dashboard
+  const scrollX = useTransform(
+    scrollYProgress,
+    [0, piece.target.endScroll],
+    ["0%", piece.target.x]
+  );
+  const scrollY = useTransform(
+    scrollYProgress,
+    [0, piece.target.endScroll],
+    ["0%", piece.target.y]
+  );
+  const scrollScale = useTransform(
+    scrollYProgress,
+    [0, piece.target.endScroll],
+    [1, piece.target.scale]
+  );
+  const scrollOpacity = useTransform(
+    scrollYProgress,
+    [0, piece.target.fadeStartScroll, piece.target.fadeEndScroll],
+    [1, 1, 0]
+  );
+
+  return (
+    <motion.div
+      style={
+        shouldReduceMotion
+          ? {
+              position: "absolute",
+              left: piece.style.left,
+              top: piece.style.top,
+              width: piece.style.width,
+              height: piece.style.height,
+            }
+          : {
+              position: "absolute",
+              left: piece.style.left,
+              top: piece.style.top,
+              width: piece.style.width,
+              height: piece.style.height,
+              x: scrollX,
+              y: scrollY,
+              scale: scrollScale,
+              opacity: scrollOpacity,
+            }
+      }
+      className="pointer-events-none will-change-[transform,opacity]"
+    >
+      {/* Entrance Animation Layer: brief fade + subtle 5px settle */}
+      <motion.div
+        className="w-full h-full"
+        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.45,
+          delay: shouldReduceMotion ? 0 : piece.delay,
+          ease: easeOutExpo,
+        }}
+      >
+        {/* Idle-Bob Loop Layer: independent drift, diminishing with outer scale/opacity */}
+        <motion.div
+          className="w-full h-full relative"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  y: [-piece.bobDistance, piece.bobDistance],
+                }
+          }
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  duration: piece.bobDuration,
+                  ease: "easeInOut",
+                  delay: piece.delay + 0.45,
+                }
+          }
+        >
+          <Image
+            src={piece.src}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 180px, 30vw"
+            className="object-contain pointer-events-none"
+          />
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function HeroDashboardItem({
+  scrollYProgress,
+  shouldReduceMotion,
+}: {
+  scrollYProgress: MotionValue<number>;
+  shouldReduceMotion: boolean | null;
+}) {
+  // Dashboard is the visual anchor: nearly still and the last/slowest to fade
+  const scrollY = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    ["0%", "0%", "-6%"]
+  );
+  const scrollScale = useTransform(
+    scrollYProgress,
+    [0, 0.5, 0.9],
+    [1, 1, 0.95]
+  );
+  const scrollOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.5, 0.9],
+    [1, 1, 0]
+  );
+
+  return (
+    <motion.div
+      style={
+        shouldReduceMotion
+          ? {
+              position: "absolute",
+              left: "36.36%",
+              top: "27.86%",
+              width: "30.93%",
+              height: "23.47%",
+            }
+          : {
+              position: "absolute",
+              left: "36.36%",
+              top: "27.86%",
+              width: "30.93%",
+              height: "23.47%",
+              y: scrollY,
+              scale: scrollScale,
+              opacity: scrollOpacity,
+            }
+      }
+      className="pointer-events-none will-change-[transform,opacity]"
+    >
+      {/* Entrance Animation Layer */}
+      <motion.div
+        className="w-full h-full"
+        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.45,
+          delay: shouldReduceMotion ? 0 : 0.48,
+          ease: easeOutExpo,
+        }}
+      >
+        {/* Idle-Bob Loop Layer */}
+        <motion.div
+          className="w-full h-full relative"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  y: [-2.5, 2.5],
+                }
+          }
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  duration: 2.5,
+                  ease: "easeInOut",
+                  delay: 0.48 + 0.45,
+                }
+          }
+        >
+          <Image
+            src="/hero/dashboard.webp"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 240px, 40vw"
+            className="object-contain pointer-events-none"
+          />
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -36,7 +365,7 @@ export function Hero() {
     getPointerFineServerSnapshot
   );
 
-  // Scroll-linked continuous parallax
+  // Scroll-linked continuous tracking on the hero section
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -44,10 +373,6 @@ export function Hero() {
 
   const heroCopyY = useTransform(scrollYProgress, [0, 1], [0, -46]);
   const heroCopyOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.15]);
-
-  const heroParallaxY = useTransform(scrollYProgress, [0, 1], [0, -92]);
-  const heroParallaxScale = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
-  const heroParallaxOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.25]);
 
   const glowYNum = useTransform(scrollYProgress, [0, 1], [-8, 36]);
   const glowY = useMotionTemplate`${glowYNum}%`;
@@ -95,7 +420,7 @@ export function Hero() {
         />
       )}
 
-      <div className="max-w-container mx-auto px-6 md:px-10 relative grid md:grid-cols-2 gap-16 items-center">
+      <div className="max-w-container mx-auto px-6 md:px-10 relative grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
         {/* Left Column — Copy */}
         <motion.div
           id="heroCopy"
@@ -110,7 +435,7 @@ export function Hero() {
           className="will-change-[transform,opacity]"
         >
           <h1 className="font-sora font-extrabold text-[36px] leading-[1.08] sm:text-[46px] md:text-[54px] mb-6">
-            Automated social analytics in capybara mode, built for your KPI.
+            We go hard on social analytics for your KPI. You go chill in capybara mode.
           </h1>
           <p className="text-paper/80 text-[16px] md:text-[17px] leading-relaxed max-w-[460px] mb-9">
             Data is scattered, and it is stressing everyone out. Instagram in one
@@ -143,137 +468,40 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column — Hero Stage Visual */}
-        <div className="hero-stage" aria-hidden="true">
-          {/* HARD RULE: Capybara mark sits outside parallax layer and fragment parent, never receives transform */}
+        {/* Right Column — Illustrated Hero Scene */}
+        <div
+          className="relative w-full max-w-[520px] mx-auto aspect-[1122/1321] select-none"
+          aria-hidden="true"
+        >
+          {/* Base Layer: Backdrop Image — HARD RULE: 100% static, NEVER receives any transform, parallax, or animation */}
           <Image
-            src="/capybara-mark.png"
+            src="/hero/backdrop.webp"
             alt=""
-            width={802}
-            height={630}
-            sizes="(min-width: 1280px) 260px, (min-width: 768px) 23vw, 46vw"
-            className="capy-still h-auto"
+            width={1122}
+            height={1321}
             priority
+            sizes="(min-width: 1024px) 520px, 90vw"
+            className="w-full h-full object-contain pointer-events-none"
           />
 
-          {/* Parallax layer containing assembly fragments & insight card */}
-          <motion.div
-            id="heroParallaxLayer"
-            style={
-              shouldReduceMotion
-                ? undefined
-                : {
-                    y: heroParallaxY,
-                    scale: heroParallaxScale,
-                    opacity: heroParallaxOpacity,
-                  }
-            }
-            className="hero-parallax-layer absolute inset-0 will-change-[transform,opacity]"
-          >
-            {/* Fragment 1: 14 tabs open */}
-            <div className="frag frag-tabs">
-              <div className="frag-float frag-float-a">
-                <div className="frag-inner frag-edge-peri flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-peri/60" />
-                  <span className="w-2 h-2 rounded-full bg-peri/60" />
-                  <span className="w-2 h-2 rounded-full bg-mint" />
-                  <span className="font-mono text-ink/65 text-[9px] ml-1 tracking-[0.08em] uppercase">
-                    14 tabs open
-                  </span>
-                </div>
-              </div>
-            </div>
+          {/* Overlaid Data Panels: Continuous Scroll Convergence toward Dashboard */}
+          <div className="absolute inset-0 pointer-events-none">
+            {/* 5 Converging Pieces */}
+            {CONVERGING_PIECES.map((piece) => (
+              <HeroConvergingPieceItem
+                key={piece.id}
+                piece={piece}
+                scrollYProgress={scrollYProgress}
+                shouldReduceMotion={shouldReduceMotion}
+              />
+            ))}
 
-            {/* Fragment 2: Column F */}
-            <div className="frag frag-sheet">
-              <div className="frag-float frag-float-b">
-                <div className="frag-inner frag-edge-cyan">
-                  <div className="grid grid-cols-4 gap-[3px]">
-                    <div className="w-4 h-4 border border-peri/30" />
-                    <div className="w-4 h-4 border border-peri/30 bg-peri/10" />
-                    <div className="w-4 h-4 border border-peri/30" />
-                    <div className="w-4 h-4 border border-peri/30" />
-                    <div className="w-4 h-4 border border-peri/30" />
-                    <div className="w-4 h-4 border border-peri/30" />
-                    <div className="w-4 h-4 border border-peri/30 bg-mint/20" />
-                    <div className="w-4 h-4 border border-peri/30" />
-                  </div>
-                  <p className="font-mono text-ink/65 text-[9px] mt-1.5 tracking-[0.08em] uppercase">
-                    Column F
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Fragment 3: Reel · reach */}
-            <div className="frag frag-ig">
-              <div className="frag-float frag-float-c">
-                <div className="frag-inner frag-edge-mint">
-                  <p className="font-mono text-ink/70 text-[9px] mb-1 tracking-[0.08em] uppercase">
-                    Reel · reach
-                  </p>
-                  <p className="font-sora font-bold text-navy text-lg leading-none">
-                    +212%
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Fragment 4: metrics.csv */}
-            <div className="frag frag-tt">
-              <div className="frag-float frag-float-d">
-                <div className="frag-inner frag-edge-indigo flex items-center gap-2">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-navy" aria-hidden="true">
-                    <polygon points="6,4 20,12 6,20" />
-                  </svg>
-                  <p className="font-mono text-ink/65 text-[9px] tracking-[0.08em] uppercase">
-                    metrics.csv
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Fragment 5: 2:14 AM */}
-            <div className="frag frag-clock">
-              <div className="frag-float frag-float-e">
-                <div className="frag-inner frag-edge-peri flex items-center gap-2">
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-navy"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-                    <polyline points="12 7 12 12 15.5 14" />
-                  </svg>
-                  <span className="font-mono text-ink/65 text-[9px] tracking-[0.08em] uppercase">
-                    2:14 AM
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Insight Card */}
-            <div className="insight-card">
-              <div className="insight-ring bg-paper rounded-2xl p-5">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="w-2 h-2 rounded-full bg-mint" />
-                  <p className="font-mono text-navy/75 text-[10px] tracking-[0.08em] uppercase">
-                    Kepiai Insight
-                  </p>
-                </div>
-                <p className="font-sora font-semibold text-ink text-[15px] leading-snug">
-                  Your report is ready to review.
-                </p>
-              </div>
-            </div>
-          </motion.div>
+            {/* Central Anchor: Dashboard */}
+            <HeroDashboardItem
+              scrollYProgress={scrollYProgress}
+              shouldReduceMotion={shouldReduceMotion}
+            />
+          </div>
         </div>
       </div>
 

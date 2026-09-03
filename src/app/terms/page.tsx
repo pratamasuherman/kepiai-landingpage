@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "Terms of Service | Kepiai",
     description:
       "Terms of Service for Kepiai — commercial terms, platform usage, ownership, and responsibilities.",
-    url: "https://kepiai.com/terms",
+    url: "/terms",
     siteName: "Kepiai",
     type: "website",
     locale: "id_ID",

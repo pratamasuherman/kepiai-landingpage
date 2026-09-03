@@ -1,24 +1,247 @@
 /**
- * Pricing Data Structure
- *
- * All tier names, descriptions, support levels, prices, and FAQ items
- * are centralized here so updating them later is a single-file edit.
- *
- * All prices and copy marked below are placeholders.
+ * Pricing Data Structure & Logic
+ * Sourced from reference/copy-deck.md
  */
 
-export interface PerformanceTier {
-  id: string;
-  name: string;
-  description: string;
-  badge?: string;
+export type BillingPeriod = "monthly" | "annual";
+export type Currency = "idr" | "usd";
+export type PlanId = "basic" | "pro" | "enterprise";
+export type AddonTier = "none" | "analyst-support" | "community-intelligence";
+
+export interface PlanAddonState {
+  analystSupport: boolean;
+  communityIntelligence: boolean;
 }
 
-export interface ReportSupportLevel {
-  id: string;
-  name: string;
-  description: string;
+export const USD_EXCHANGE_RATE = 16000;
+
+export const pricingHeader = {
+  eyebrow: "Pricing",
+  title: "One plan for everything it takes off your plate.",
+  lead: "The tools, the exports, the hours, the night before the meeting. One plan covers all of it.",
+};
+
+/**
+ * Raw price points in IDR per month, per owned brand account
+ */
+export const PLAN_PRICING: Record<
+  "basic" | "pro",
+  Record<
+    AddonTier,
+    {
+      monthlyIdr: number;
+      annualPerMonthIdr: number;
+    }
+  >
+> = {
+  basic: {
+    none: {
+      monthlyIdr: 2750000,
+      annualPerMonthIdr: 2500000,
+    },
+    "analyst-support": {
+      monthlyIdr: 6500000,
+      annualPerMonthIdr: 5500000,
+    },
+    "community-intelligence": {
+      monthlyIdr: 11500000,
+      annualPerMonthIdr: 8500000,
+    },
+  },
+  pro: {
+    none: {
+      monthlyIdr: 4750000,
+      annualPerMonthIdr: 3750000,
+    },
+    "analyst-support": {
+      monthlyIdr: 8500000,
+      annualPerMonthIdr: 6750000,
+    },
+    "community-intelligence": {
+      monthlyIdr: 15750000,
+      annualPerMonthIdr: 11000000,
+    },
+  },
+};
+
+/**
+ * Resolves current AddonTier given individual toggle states.
+ * Community Intelligence implies Analyst Support.
+ */
+export function resolveAddonTier(state: PlanAddonState): AddonTier {
+  if (state.communityIntelligence) return "community-intelligence";
+  if (state.analystSupport) return "analyst-support";
+  return "none";
 }
+
+export interface ComputedPrice {
+  displayPrice: string;
+  monthlyStrikethrough: string | null;
+  savingsPercent: number | null;
+  annualTotalText: string | null;
+  buttonSubtext: string;
+}
+
+/**
+ * Computes price presentation according to billing period, currency, and active add-ons.
+ */
+export function computePrice(
+  plan: "basic" | "pro",
+  addonState: PlanAddonState,
+  billing: BillingPeriod,
+  currency: Currency
+): ComputedPrice {
+  const tier = resolveAddonTier(addonState);
+  const data = PLAN_PRICING[plan][tier];
+
+  const monthlyIdr = data.monthlyIdr;
+  const annualPerMonthIdr = data.annualPerMonthIdr;
+  const annualTotalIdr = annualPerMonthIdr * 12;
+  const savingsPercent = Math.round(
+    ((monthlyIdr - annualPerMonthIdr) / monthlyIdr) * 100
+  );
+
+  if (currency === "idr") {
+    const isAnnual = billing === "annual";
+    const currentRate = isAnnual ? annualPerMonthIdr : monthlyIdr;
+    const formattedCurrent = `IDR ${currentRate.toLocaleString("en-US")}`;
+    const formattedMonthly = `IDR ${monthlyIdr.toLocaleString("en-US")}`;
+    const formattedAnnualTotal = `IDR ${annualTotalIdr.toLocaleString("en-US")} for 12 months, per brand`;
+
+    return {
+      displayPrice: formattedCurrent,
+      monthlyStrikethrough: isAnnual ? formattedMonthly : null,
+      savingsPercent: isAnnual ? savingsPercent : null,
+      annualTotalText: isAnnual ? formattedAnnualTotal : null,
+      buttonSubtext: `${formattedCurrent}/mo per brand`,
+    };
+  } else {
+    // USD conversion at rate 1 USD = IDR 16,000, rounded to nearest whole unit
+    const monthlyUsd = Math.round(monthlyIdr / USD_EXCHANGE_RATE);
+    const annualPerMonthUsd = Math.round(annualPerMonthIdr / USD_EXCHANGE_RATE);
+    const annualTotalUsd = Math.round(annualTotalIdr / USD_EXCHANGE_RATE);
+
+    const isAnnual = billing === "annual";
+    const currentRate = isAnnual ? annualPerMonthUsd : monthlyUsd;
+    const formattedCurrent = `USD ${currentRate.toLocaleString("en-US")}`;
+    const formattedMonthly = `USD ${monthlyUsd.toLocaleString("en-US")}`;
+    const formattedAnnualTotal = `USD ${annualTotalUsd.toLocaleString("en-US")} for 12 months, per brand`;
+
+    return {
+      displayPrice: formattedCurrent,
+      monthlyStrikethrough: isAnnual ? formattedMonthly : null,
+      savingsPercent: isAnnual ? savingsPercent : null,
+      annualTotalText: isAnnual ? formattedAnnualTotal : null,
+      buttonSubtext: `${formattedCurrent}/mo per brand`,
+    };
+  }
+}
+
+export interface ComparisonCategory {
+  category: string;
+  mergedEnterpriseNote?: string;
+  rows: {
+    capability: string;
+    basic: string;
+    pro: string;
+    enterprise?: string;
+  }[];
+}
+
+export const COMPARISON_TABLE_DATA: ComparisonCategory[] = [
+  {
+    category: "Performance",
+    mergedEnterpriseNote:
+      "Talk to us. We scope channel count, seats and analyst involvement around how your team works.",
+    rows: [
+      {
+        capability: "Connected platforms",
+        basic: "1 platform of your choice",
+        pro: "All 3: Instagram, Facebook and TikTok",
+      },
+      {
+        capability: "Owned post fetches",
+        basic: "Up to 30 per period",
+        pro: "Up to 100 per period",
+      },
+      {
+        capability: "Competitor brand tracking",
+        basic: "Up to 3 brands on your platform",
+        pro: "Up to 5 brands across all 3 platforms",
+      },
+      {
+        capability: "Competitor post fetches",
+        basic: "Up to 60 per period",
+        pro: "Up to 200 per period",
+      },
+      {
+        capability: "Historical data crawlback",
+        basic: "60 days",
+        pro: "90 days",
+      },
+      {
+        capability: "Instagram Stories performance",
+        basic: "Included if Instagram is selected",
+        pro: "Included",
+      },
+      {
+        capability: "Community Intelligence",
+        basic: "Optional add-on",
+        pro: "Optional add-on",
+      },
+      {
+        capability: "Community Intelligence coverage",
+        basic: "Selected platform",
+        pro: "All connected platforms",
+      },
+    ],
+  },
+  {
+    category: "Report",
+    mergedEnterpriseNote:
+      "Talk to us. Reporting cadence, template count and analyst hours scale with your plan.",
+    rows: [
+      {
+        capability: "Report automation generator",
+        basic: "Included",
+        pro: "Included",
+      },
+      {
+        capability: "Saved report templates",
+        basic: "1 saved template",
+        pro: "Up to 3 saved templates",
+      },
+      {
+        capability: "Report template customisation",
+        basic: "Included with Analyst Support",
+        pro: "Included with Analyst Support",
+      },
+    ],
+  },
+  {
+    category: "Team and support",
+    rows: [
+      {
+        capability: "Team members",
+        basic: "1 user",
+        pro: "2 users",
+        enterprise: "Custom",
+      },
+      {
+        capability: "Analyst Support",
+        basic: "Optional add-on",
+        pro: "Optional add-on",
+        enterprise: "Custom",
+      },
+      {
+        capability: "Onboarding and template setup",
+        basic: "Free",
+        pro: "Free",
+        enterprise: "Free",
+      },
+    ],
+  },
+];
 
 export interface PricingFAQ {
   id: string;
@@ -26,109 +249,29 @@ export interface PricingFAQ {
   answer: string;
 }
 
-export const pricingHeader = {
-  eyebrow: "Pricing",
-  title: "Simple plans. Add only what you need.",
-  subhead:
-    "Every plan includes Performance and Report. Pick your plan, then add what your team needs. Onboarding and template setup are free with every plan.",
-};
-
-/* TODO: copy — Performance tier definitions */
-export const performanceTiers: PerformanceTier[] = [
-  {
-    id: "starter",
-    name: "Starter",
-    description: "For solo creators and small UMKMs tracking essential core channels.",
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    description: "For growing brands with multi-channel campaigns and active audiences.",
-    badge: "Popular",
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    description: "For established marketing teams managing high-volume content operations.",
-  },
-  {
-    id: "enterprise",
-    name: "Enterprise",
-    description: "For agencies and large brands requiring custom connectors and governance.",
-  },
-];
-
-/* TODO: copy — Report Support level definitions */
-export const reportSupportLevels: ReportSupportLevel[] = [
-  {
-    id: "self-serve",
-    name: "Self-Serve",
-    description: "Automated templates and one-click PPTX/PDF exports.",
-  },
-  {
-    id: "guided",
-    name: "Guided",
-    description: "Monthly analyst walkthrough and tailored reporting insights.",
-  },
-  {
-    id: "full-service",
-    name: "Full-Service",
-    description: "Dedicated analyst reporting, bespoke decks, and strategic reviews.",
-  },
-];
-
-/**
- * 4x3 Combination Price Grid
- * Keyed by [performanceTierId][reportSupportLevelId]
- * Every cell's placeholder value is strictly "Rp —"
- */
-export const priceGrid: Record<string, Record<string, string>> = {
-  starter: {
-    "self-serve": "Rp —",
-    guided: "Rp —",
-    "full-service": "Rp —",
-  },
-  growth: {
-    "self-serve": "Rp —",
-    guided: "Rp —",
-    "full-service": "Rp —",
-  },
-  pro: {
-    "self-serve": "Rp —",
-    guided: "Rp —",
-    "full-service": "Rp —",
-  },
-  enterprise: {
-    "self-serve": "Rp —",
-    guided: "Rp —",
-    "full-service": "Rp —",
-  },
-};
-
-/* TODO: copy — Pricing FAQs */
 export const pricingFaqs: PricingFAQ[] = [
   {
     id: "faq-1",
-    question: "Can I change my Performance tier or Report Support level later?",
+    question: "Can I change my plan or add-ons later?",
     answer:
-      "Yes. You can upgrade, downgrade, or switch your combination at the start of any billing cycle directly from your account settings.",
+      "Yes. You can upgrade, downgrade, or adjust your active add-ons at the start of any billing cycle directly from your account settings.",
   },
   {
     id: "faq-2",
     question: "What channels and platforms are supported?",
     answer:
-      "Kepiai connects with Instagram, TikTok, YouTube, Facebook, LinkedIn, and custom CSV imports. Higher tiers support additional connectors and custom integrations.",
+      "Kepiai connects with official Instagram, TikTok, and Facebook APIs. Custom data pipelines and additional connectors can be scoped under Enterprise.",
   },
   {
     id: "faq-3",
-    question: "How does the Guided vs. Full-Service report support work?",
+    question: "How does Analyst Support work?",
     answer:
-      "Guided includes scheduled monthly review sessions with a social analytics specialist. Full-Service provides end-to-end report preparation, commentary, and presentation decks ready to share with stakeholders.",
+      "A dedicated, named digital analyst learns your business questions and writes enriched qualitative commentary directly into your report decks, partnering alongside your team in regular working sessions.",
   },
   {
     id: "faq-4",
     question: "Is there a free trial or onboarding demo available?",
     answer:
-      "We offer a 14-day trial of our Self-Serve plans and personalized walkthrough demos for teams evaluating Guided and Full-Service options.",
+      "We provide full walkthrough demos for teams evaluating plans. Free setup and template customisation are included with every plan.",
   },
 ];

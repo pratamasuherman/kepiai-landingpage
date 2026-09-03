@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Performance | Kepiai",
     description:
       "More than a monitoring dashboard. An intelligence board you can work inside — unified channels, custom tagging, campaign selection, and community relevance.",
-    url: "https://kepiai.com/performance",
+    url: "/performance",
     siteName: "Kepiai",
     type: "website",
     locale: "id_ID",
@@ -49,7 +49,7 @@ export default function PerformancePage() {
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <Reveal>
               <h2 className="font-sora font-bold text-ink text-2xl md:text-[30px] mb-4 leading-snug">
-                Everything pulled in, tidy already.
+                Everything pulled in, already tidy.
               </h2>
               <p className="text-ink/70 text-[16px] leading-relaxed">
                 Verified APIs from your social channels, your preferred tools, or your own raw data. It arrives connected and cleaned, before anyone has to touch a spreadsheet.

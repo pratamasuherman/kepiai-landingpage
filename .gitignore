@@ -42,3 +42,7 @@ next-env.d.ts
 
 reference/
 wireframe/
+
+out/
+out.zip
+*.zip

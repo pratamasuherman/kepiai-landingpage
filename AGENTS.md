@@ -15,13 +15,33 @@ against that sentence. Calm confidence, not noise.
 
 ## Stack
 
-- Next.js (App Router) + TypeScript
+- Next.js (App Router) + TypeScript, static export (`output: "export"`)
 - Tailwind CSS
 - Framer Motion for all animation — no other animation library
 - Fonts loaded via `next/font/google`, never a `<link>` tag or CDN import
 - No backend/CMS in this phase — content is hardcoded in components
 
 Commands: `npm run dev`, `npm run build`, `npm run lint`.
+
+**Production domain is `kepiai.co`** (not `.com`) — single source of truth
+is `src/lib/site.ts` (`SITE_URL`, `SITE_DOMAIN`). Every metadata/OpenGraph
+URL should resolve through `metadataBase` + a relative path, not a
+hardcoded full URL, so this can't drift again. `src/app/sitemap.ts` is the
+only sitemap — there must never be a competing static `public/sitemap.xml`
+alongside it; Next's build silently lets the dynamic one win with no
+warning if both exist, which is a latent bug, not a safe redundancy.
+Same principle for the PWA manifest: `src/app/manifest.ts` (typed,
+App Router's native convention) is the only manifest — never a static
+`public/site.webmanifest` or one placed loose in `src/app/`, since Next
+only recognizes the typed-route convention and will silently ignore a
+raw file placed there, which is exactly how this project ended up with a
+manifest that did nothing for over a week before anyone noticed.
+
+Because this project builds via static export, anything that looks like
+a "server route" (`sitemap.ts`, etc.) is actually pre-rendered once at
+build time into static files, not served dynamically at request time —
+keep that in mind when reasoning about caching or "why isn't my change
+showing up" issues; a stale `out/` or Next build cache is a common cause.
 
 ## Reference implementation — read this first, every time
 
@@ -84,16 +104,25 @@ If unsure, compute it — don't guess from how it looks in the editor.
 
 ## Motion principles
 
-1. **The signature moment is the hero assembly animation** (scattered UI
-   fragments — browser tabs, a spreadsheet corner, an IG stat, a TikTok chip,
-   a clock reading "2:14 AM" — drift, idle-bob independently, then converge
-   into one "Kepiai Insight" card). This exists once, on the homepage. Do not
-   repeat this exact device elsewhere — find something else if another page
-   needs a moment.
-2. **The capybara mark never moves.** Structurally, it must sit outside
-   whatever wrapper receives scroll-parallax or entrance-animation transforms,
-   so it never inherits motion. This is a hard rule, not a suggestion — it's
-   the entire visual argument of the brand.
+1. **The signature moment is the hero illustration** (a static illustrated
+   scene — the capybara at their desk, feet up, unbothered — with six
+   overlaid data-panel pieces that fade/settle in on load, then idle-bob
+   independently forever after, each on its own timing). This exists once,
+   on the homepage. Do not repeat this exact device elsewhere — find
+   something else if another page needs a moment. See
+   `reference/hero-assets/` for the source pieces and
+   `reference/copy-deck.md`'s Hero section for the current build spec —
+   this replaced an earlier coded fragment-assembly animation (browser
+   tabs, spreadsheet corner, stat chips converging into a card); that
+   version is superseded, not a fallback.
+2. **The capybara character never moves.** It's baked into the hero's
+   static backdrop image along with the desk, chair, laptop, and plants —
+   none of that scene should ever receive a transform, scroll-parallax, or
+   entrance animation of any kind. This is a hard rule, not a suggestion —
+   it's the entire visual argument of the brand. (The small glyph icon
+   that appears among the six animated pieces is a separate decorative
+   mark, not the character — it's fine for that one to animate like the
+   other five.)
 3. **Dark sections carry narrative, light sections carry function.** Hero,
    the quiz-invite CTA, and story/emotional beats on About are dark
    (navy→tealdeep gradient). Pricing tables, comparisons, and anything the
@@ -151,12 +180,16 @@ Do not do any of the following unless a human explicitly asks for it:
 
 ## Page-specific notes
 
-**Pricing** (`/pricing`): Keep the full 4×3 combination matrix on desktop —
-this was a deliberate decision, not a default. On tablet, sticky first
-column with horizontal scroll. On mobile, collapse into 4 accordion groups
-(one per Performance tier), each expanding to its 3 report-support options.
-Include a persistent "Not sure? Take the quiz" affordance since the matrix
-and the quiz solve the same problem for different people.
+**Pricing** (`/pricing`): Three-plan model — Basic, Pro (featured), Enterprise
+— each with toggle-able Analyst Support and Community Intelligence add-ons,
+monthly/annual and IDR/USD switches, and a full capability comparison
+table below the cards. See copy-deck.md's "Pricing page" section for
+exact copy, prices, and toggle logic — this is real interactive UI with
+client-side price computation, not static content. This replaced an
+earlier 4×3 combination-matrix design entirely (see copy-deck.md's
+superseded note on this page for that history) — do not resurrect the
+matrix or the quiz-based "not sure" affordance that went with it; both
+are gone.
 
 **About** (`/about`): Sticky chapter rail, 6 chapters, dark → light → dark
 arc (night → daylight reasoning → night again, ending on "Built for 2 a.m.").

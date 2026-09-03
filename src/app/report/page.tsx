@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "Report | Kepiai",
     description:
       "From dashboard to deck, automatically. Structured, presentation-ready reports generated straight from your data, with AI analysis on every slide and editable exports.",
-    url: "https://kepiai.com/report",
+    url: "/report",
     siteName: "Kepiai",
     type: "website",
     locale: "id_ID",

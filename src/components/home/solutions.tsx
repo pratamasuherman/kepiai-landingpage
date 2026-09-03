@@ -225,18 +225,8 @@ export function Solutions() {
           </Reveal>
         </div>
 
-        {/* Connector Divider */}
-        <Reveal>
-          <div className="flex items-center gap-4 my-12 md:my-16 max-w-2xl mx-auto">
-            <div className="hairline flex-1" />
-            <p className="font-mono text-ink/70 text-[10px] text-center px-2 tracking-[0.08em] uppercase">
-              Performance finds the meaning.
-              <br />
-              Report makes it ready to present.
-            </p>
-            <div className="hairline flex-1" />
-          </div>
-        </Reveal>
+        {/* Spacing between Performance and Report rows (connector text removed per copy-deck.md) */}
+        <div className="my-16 md:my-24" aria-hidden="true" />
 
         {/* 02 — Report */}
         <div className="grid md:grid-cols-2 gap-14 items-center">

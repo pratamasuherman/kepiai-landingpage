@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Kepiai",
     description:
       "Privacy Policy for Kepiai — how we access, process, store, and protect your platform data.",
-    url: "https://kepiai.com/privacy",
+    url: "/privacy",
     siteName: "Kepiai",
     type: "website",
     locale: "id_ID",

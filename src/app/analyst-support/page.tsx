@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "Analyst Support | Kepiai",
     description:
       "More than a support ticket. A named digital analyst working inside your data, writing enriched insights straight into your reports and partnering with your team.",
-    url: "https://kepiai.com/analyst-support",
+    url: "/analyst-support",
     siteName: "Kepiai",
     type: "website",
     locale: "id_ID",

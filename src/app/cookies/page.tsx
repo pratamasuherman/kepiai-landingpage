@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "Cookie Policy | Kepiai",
     description:
       "Cookie Policy for Kepiai — how we use cookies and measurement tags on kepiai.co.",
-    url: "https://kepiai.com/cookies",
+    url: "/cookies",
     siteName: "Kepiai",
     type: "website",
     locale: "id_ID",
