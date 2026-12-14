@@ -24,7 +24,7 @@ export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-mint text-[#08281f] hover:bg-[#5fd1af] hover:shadow-[0_10px_30px_-8px_rgba(77,190,158,0.55)] border border-transparent",
+    "bg-mint text-mint-ink hover:bg-mint-hover hover:shadow-[0_10px_30px_-8px_rgba(77,190,158,0.55)] border border-transparent",
   "outline-dark":
     "border-[1.5px] border-paper/50 text-paper hover:border-paper hover:bg-paper/[0.08]",
   "outline-light":

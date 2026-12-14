@@ -34,7 +34,7 @@ export function Footer() {
 
           {/* Solutions Column */}
           <div>
-            <p className="font-mono text-indigo text-[10px] tracking-[0.08em] uppercase mb-4 font-semibold">
+            <p className="font-mono text-indigo text-[11px] tracking-[0.08em] uppercase mb-4 font-semibold">
               Solutions
             </p>
             <ul className="space-y-3 text-[14px] text-ink/75">
@@ -75,7 +75,7 @@ export function Footer() {
 
           {/* Company Column */}
           <div>
-            <p className="font-mono text-indigo text-[10px] tracking-[0.08em] uppercase mb-4 font-semibold">
+            <p className="font-mono text-indigo text-[11px] tracking-[0.08em] uppercase mb-4 font-semibold">
               Company
             </p>
             <ul className="space-y-3 text-[14px] text-ink/75">
@@ -110,7 +110,7 @@ export function Footer() {
 
           {/* Legal Column */}
           <div>
-            <p className="font-mono text-indigo text-[10px] tracking-[0.08em] uppercase mb-4 font-semibold">
+            <p className="font-mono text-indigo text-[11px] tracking-[0.08em] uppercase mb-4 font-semibold">
               Legal
             </p>
             <ul className="space-y-3 text-[14px] text-ink/75">

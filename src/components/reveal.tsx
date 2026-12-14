@@ -19,14 +19,6 @@ export function Reveal({
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
-  if (shouldReduceMotion) {
-    return (
-      <div className={className} {...(props as React.HTMLAttributes<HTMLDivElement>)}>
-        {children}
-      </div>
-    );
-  }
-
   const customTransition = {
     ...defaultTransition,
     ...transition,
@@ -35,11 +27,12 @@ export function Reveal({
 
   return (
     <motion.div
+      data-reveal=""
       variants={reveal}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.15 }}
-      transition={customTransition}
+      transition={shouldReduceMotion ? { duration: 0 } : customTransition}
       className={className}
       {...props}
     >

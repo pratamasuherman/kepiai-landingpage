@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -24,6 +24,8 @@ function getScrollServerSnapshot() {
 export function Nav() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const isScrolled = useSyncExternalStore(
     subscribeScroll,
     getScrollSnapshot,
@@ -39,10 +41,18 @@ export function Nav() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
+        toggleRef.current?.focus();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen]);
+
+  // Move focus to first mobile menu link when opened
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      firstLinkRef.current?.focus();
+    }
   }, [isMobileMenuOpen]);
 
   const navLinks = [
@@ -118,8 +128,9 @@ export function Nav() {
 
         {/* Mobile Menu Button */}
         <button
+          ref={toggleRef}
           type="button"
-          className={`nav-toggle md:hidden p-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint ${
+          className={`nav-toggle md:hidden p-2.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint ${
             isSolid
               ? "text-ink hover:text-navy"
               : "text-paper hover:text-paper"
@@ -160,13 +171,14 @@ export function Nav() {
       {isMobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden bg-paper border-t border-peri/20 px-6 py-6 flex flex-col gap-5 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
+          className="md:hidden bg-paper border-t border-peri/20 px-6 py-6 flex flex-col gap-1 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
         >
-          {navLinks.map((link) => (
+          {navLinks.map((link, index) => (
             <Link
               key={link.label}
+              ref={index === 0 ? firstLinkRef : undefined}
               href={link.href}
-              className="text-ink font-semibold text-base hover:text-indigo transition-colors py-1"
+              className="text-ink font-semibold text-base hover:text-indigo transition-colors py-3"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {link.label}

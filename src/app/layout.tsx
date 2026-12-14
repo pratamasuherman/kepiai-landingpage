@@ -58,6 +58,9 @@ export default function RootLayout({
       className={`${sora.variable} ${jakarta.variable} ${mono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-jakarta">
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <a href="#main" className="skip-link">
           Skip to content
         </a>

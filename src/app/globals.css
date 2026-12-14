@@ -9,6 +9,8 @@
   --color-peri: #7A80BE;
   --color-paper: #F7F7FB;
   --color-ink: #14152B;
+  --color-mint-ink: #08281f;
+  --color-mint-hover: #5fd1af;
 
   --font-sora: var(--font-sora), sans-serif;
   --font-jakarta: var(--font-jakarta), sans-serif;
@@ -255,7 +257,7 @@
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      transition-property: color, background-color, border-color, opacity, box-shadow, fill, stroke !important;
       scroll-behavior: auto !important;
     }
 

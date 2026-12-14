@@ -34,10 +34,10 @@ function PerformanceChartVisual() {
       className="border border-peri/20 rounded-2xl p-6 md:p-8 bg-white shadow-sm"
     >
       <div className="flex items-center justify-between mb-6">
-        <p className="font-mono text-ink/70 text-[10px] tracking-[0.08em] uppercase">
+        <p className="font-mono text-ink/70 text-[11px] tracking-[0.08em] uppercase">
           Performance overview
         </p>
-        <p className="font-mono text-indigo text-[10px] tracking-[0.08em] uppercase font-semibold">
+        <p className="font-mono text-indigo text-[11px] tracking-[0.08em] uppercase font-semibold">
           Illustrative view
         </p>
       </div>
@@ -61,19 +61,19 @@ function PerformanceChartVisual() {
       <div className="grid grid-cols-3 gap-4">
         <div>
           <p className="font-sora font-bold text-navy text-xl">{scoreCount}</p>
-          <p className="font-mono text-ink/70 text-[9px] mt-1 tracking-[0.08em] uppercase">
+          <p className="font-mono text-ink/70 text-[11px] mt-1 tracking-[0.08em] uppercase">
             Engagement score
           </p>
         </div>
         <div>
           <p className="font-sora font-bold text-navy text-xl">{pillarsCount}</p>
-          <p className="font-mono text-ink/70 text-[9px] mt-1 tracking-[0.08em] uppercase">
+          <p className="font-mono text-ink/70 text-[11px] mt-1 tracking-[0.08em] uppercase">
             Content pillars
           </p>
         </div>
         <div>
           <p className="font-sora font-bold text-navy text-xl">+{retentionCount}%</p>
-          <p className="font-mono text-ink/70 text-[9px] mt-1 tracking-[0.08em] uppercase">
+          <p className="font-mono text-ink/70 text-[11px] mt-1 tracking-[0.08em] uppercase">
             Retention lift
           </p>
         </div>
@@ -101,10 +101,10 @@ function ReportMockVisual() {
       className="border border-peri/20 rounded-2xl p-6 md:p-8 bg-white shadow-sm"
     >
       <div className="flex items-center justify-between mb-6">
-        <p className="font-mono text-ink/70 text-[10px] tracking-[0.08em] uppercase">
+        <p className="font-mono text-ink/70 text-[11px] tracking-[0.08em] uppercase">
           Draft report
         </p>
-        <p className="font-mono text-indigo text-[10px] tracking-[0.08em] uppercase font-semibold">
+        <p className="font-mono text-indigo text-[11px] tracking-[0.08em] uppercase font-semibold">
           Illustrative view
         </p>
       </div>
