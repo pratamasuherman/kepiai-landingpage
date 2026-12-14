@@ -8,6 +8,7 @@ import {
   pricingHeader,
 } from "@/data/pricing";
 import { Reveal } from "@/components/reveal";
+import { track } from "@/lib/analytics";
 import { PricingCards } from "@/components/pricing/pricing-cards";
 import { PricingComparisonTable } from "@/components/pricing/pricing-comparison-table";
 import { PricingFAQ } from "@/components/pricing/pricing-faq";
@@ -56,7 +57,7 @@ export function PricingPageClient() {
               <div className="inline-flex p-1 rounded-2xl bg-white border border-peri/25 shadow-sm">
                 <button
                   type="button"
-                  onClick={() => setBilling("monthly")}
+                  onClick={() => { setBilling("monthly"); track("pricing_billing_toggle", { billing_period: "monthly" }); }}
                   className={`py-2 px-4 rounded-xl text-xs font-sora font-bold transition-all ${
                     billing === "monthly"
                       ? "bg-navy text-white shadow-sm"
@@ -67,7 +68,7 @@ export function PricingPageClient() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setBilling("annual")}
+                  onClick={() => { setBilling("annual"); track("pricing_billing_toggle", { billing_period: "annual" }); }}
                   className={`py-2 px-4 rounded-xl text-xs font-sora font-bold transition-all flex items-center gap-2 ${
                     billing === "annual"
                       ? "bg-navy text-white shadow-sm"
@@ -96,7 +97,7 @@ export function PricingPageClient() {
               <div className="inline-flex p-1 rounded-2xl bg-white border border-peri/25 shadow-sm">
                 <button
                   type="button"
-                  onClick={() => setCurrency("idr")}
+                  onClick={() => { setCurrency("idr"); track("pricing_currency_toggle", { display_currency: "idr" }); }}
                   className={`py-2 px-4 rounded-xl text-xs font-mono font-bold uppercase transition-all ${
                     currency === "idr"
                       ? "bg-navy text-white shadow-sm"
@@ -107,7 +108,7 @@ export function PricingPageClient() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setCurrency("usd")}
+                  onClick={() => { setCurrency("usd"); track("pricing_currency_toggle", { display_currency: "usd" }); }}
                   className={`py-2 px-4 rounded-xl text-xs font-mono font-bold uppercase transition-all ${
                     currency === "usd"
                       ? "bg-navy text-white shadow-sm"

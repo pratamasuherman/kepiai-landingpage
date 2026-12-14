@@ -21,7 +21,7 @@ export default function CookiesPage() {
   return (
     <LegalPageLayout
       title="Cookie Policy"
-      lastUpdated="1 September 2026"
+      lastUpdated="14 December 2026"
       notice="Draft for legal review. Update the list once analytics and marketing tags are final."
       intro="We use cookies on kepiai.co to keep the site working, to understand how it is used, and to measure our own marketing."
     >
@@ -35,10 +35,10 @@ export default function CookiesPage() {
             <strong className="text-ink font-semibold">Essential</strong> — required, cannot be switched off.
           </li>
           <li>
-            <strong className="text-ink font-semibold">Analytics</strong> — aggregate traffic/behaviour, [tool name].
+            <strong className="text-ink font-semibold">Analytics</strong> — aggregate traffic and behaviour, measured with Google Analytics 4, loaded through Google Tag Manager.
           </li>
           <li>
-            <strong className="text-ink font-semibold">Marketing</strong> — measuring campaigns that bring people here, [tool names].
+            <strong className="text-ink font-semibold">Marketing</strong> — none at the moment. We will list any marketing tags here before we add them.
           </li>
         </ul>
       </Reveal>
@@ -49,7 +49,16 @@ export default function CookiesPage() {
           Your choices
         </h3>
         <p>
-          You can accept or reject non-essential cookies through the banner, change your choice at any time at [link], and clear or block cookies in your browser settings.
+          We do not show a cookie banner at the moment. You can clear or block cookies in your browser settings at any time, or opt out of Google Analytics with{" "}
+          <a
+            href="https://tools.google.com/dlpage/gaoptout"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-indigo font-medium underline underline-offset-2 hover:text-navy transition-colors"
+          >
+            Google&apos;s opt-out browser add-on
+          </a>
+          .
         </p>
       </Reveal>
 
@@ -62,6 +71,7 @@ export default function CookiesPage() {
           Questions about this policy:{" "}
           <a
             href="mailto:halo@kepiai.co"
+            data-cta-location="cookie_policy"
             className="text-indigo font-medium underline underline-offset-2 hover:text-navy transition-colors"
           >
             halo@kepiai.co

@@ -159,6 +159,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <a
               href="mailto:halo@kepiai.co"
+              data-cta-location="footer"
               className="hover:text-indigo transition-colors"
             >
               halo@kepiai.co

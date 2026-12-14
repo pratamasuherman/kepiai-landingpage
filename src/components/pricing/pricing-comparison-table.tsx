@@ -4,7 +4,7 @@ import { Reveal } from "@/components/reveal";
 
 export function PricingComparisonTable() {
   return (
-    <section className="mb-20 pt-8">
+    <section className="mb-20 pt-8" data-track-view="comparison_table_view">
       <Reveal className="mb-10">
         <h2 className="font-sora font-extrabold text-navy text-2xl md:text-3xl">
           Compare the plans

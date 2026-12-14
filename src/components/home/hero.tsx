@@ -462,7 +462,7 @@ export function Hero() {
                 <polyline points="12 5 19 12 12 19" />
               </svg>
             </Button>
-            <Button href="mailto:halo@kepiai.co" variant="outline-dark">
+            <Button href="mailto:halo@kepiai.co" variant="outline-dark" data-cta-location="hero">
               Talk to us
             </Button>
           </div>

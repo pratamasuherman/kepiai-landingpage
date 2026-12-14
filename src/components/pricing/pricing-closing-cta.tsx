@@ -16,7 +16,7 @@ export function PricingClosingCTA() {
               Tell us how you report today and we will show you which plan covers it,
               and what the add-ons change.
             </p>
-            <Button href="mailto:halo@kepiai.co" variant="primary">
+            <Button href="mailto:halo@kepiai.co" variant="primary" data-cta-location="pricing_closing">
               Talk to us
             </Button>
           </Reveal>

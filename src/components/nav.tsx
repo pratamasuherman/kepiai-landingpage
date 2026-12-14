@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 
 function subscribeScroll(callback: () => void) {
   if (typeof window === "undefined") return () => {};
@@ -121,6 +122,7 @@ export function Nav() {
             href="mailto:halo@kepiai.co"
             variant={isSolid ? "outline-light" : "outline-dark"}
             className="nav-cta !py-2.5 !px-5 text-sm !font-bold"
+            data-cta-location="nav"
           >
             Talk to us
           </Button>
@@ -138,7 +140,7 @@ export function Nav() {
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-menu"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          onClick={() => { if (!isMobileMenuOpen) track("mobile_menu_open"); setIsMobileMenuOpen(!isMobileMenuOpen); }}
         >
           <svg
             width="26"
@@ -188,6 +190,7 @@ export function Nav() {
             href="mailto:halo@kepiai.co"
             variant="outline-light"
             className="w-full justify-center mt-2"
+            data-cta-location="nav_mobile"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Talk to us

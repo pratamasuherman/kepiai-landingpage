@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { pricingFaqs } from "@/data/pricing";
 import { Reveal } from "@/components/reveal";
+import { track } from "@/lib/analytics";
 
 export function PricingFAQ() {
   const [openFaq, setOpenFaq] = useState<string | null>(pricingFaqs[0]?.id || null);
 
   const toggleFaq = (id: string) => {
+    if (openFaq !== id) track("faq_open", { faq_id: id });
     setOpenFaq((prev) => (prev === id ? null : id));
   };
 

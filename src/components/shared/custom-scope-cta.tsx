@@ -20,7 +20,7 @@ export function CustomScopeCTA() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <Button href="mailto:halo@kepiai.co" variant="primary">
+          <Button href="mailto:halo@kepiai.co" variant="primary" data-cta-location="custom_scope">
             Talk to us
           </Button>
         </Reveal>

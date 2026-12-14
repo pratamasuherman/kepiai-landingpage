@@ -46,7 +46,7 @@ export function Closing() {
 
           <Reveal inGroup>
             <div className="flex flex-wrap justify-center gap-4">
-              <Button href="mailto:halo@kepiai.co" variant="primary">
+              <Button href="mailto:halo@kepiai.co" variant="primary" data-cta-location="home_closing">
                 Talk to us
               </Button>
               <Button href="/pricing" variant="outline-dark">

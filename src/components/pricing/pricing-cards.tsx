@@ -5,9 +5,12 @@ import {
   BillingPeriod,
   Currency,
   PlanAddonState,
+  PLAN_PRICING,
   USD_EXCHANGE_RATE,
   computePrice,
+  resolveAddonTier,
 } from "@/data/pricing";
+import { track } from "@/lib/analytics";
 import { Reveal } from "@/components/reveal";
 
 interface PricingCardsProps {
@@ -29,6 +32,7 @@ export function PricingCards({
 }: PricingCardsProps) {
   // Toggle handlers for Basic with strict interdependency
   const handleBasicAS = () => {
+    track("pricing_addon_toggle", { plan_id: "basic", addon: "analyst_support", enabled: !basicAddons.analystSupport });
     setBasicAddons((prev) => {
       const nextAS = !prev.analystSupport;
       return {
@@ -39,6 +43,7 @@ export function PricingCards({
   };
 
   const handleBasicCI = () => {
+    track("pricing_addon_toggle", { plan_id: "basic", addon: "community_intelligence", enabled: !basicAddons.communityIntelligence });
     setBasicAddons((prev) => {
       const nextCI = !prev.communityIntelligence;
       return {
@@ -50,6 +55,7 @@ export function PricingCards({
 
   // Toggle handlers for Pro with strict interdependency
   const handleProAS = () => {
+    track("pricing_addon_toggle", { plan_id: "pro", addon: "analyst_support", enabled: !proAddons.analystSupport });
     setProAddons((prev) => {
       const nextAS = !prev.analystSupport;
       return {
@@ -60,6 +66,7 @@ export function PricingCards({
   };
 
   const handleProCI = () => {
+    track("pricing_addon_toggle", { plan_id: "pro", addon: "community_intelligence", enabled: !proAddons.communityIntelligence });
     setProAddons((prev) => {
       const nextCI = !prev.communityIntelligence;
       return {
@@ -71,6 +78,9 @@ export function PricingCards({
 
   const basicPrice = computePrice("basic", basicAddons, billing, currency);
   const proPrice = computePrice("pro", proAddons, billing, currency);
+  const priceKey = billing === "annual" ? "annualPerMonthIdr" : "monthlyIdr";
+  const basicTier = resolveAddonTier(basicAddons);
+  const proTier = resolveAddonTier(proAddons);
 
   return (
     <div className="mb-20">
@@ -240,6 +250,12 @@ export function PricingCards({
             {/* CTA Button with price inside */}
             <a
               href="mailto:halo@kepiai.co?subject=kepiai%20Basic"
+              data-cta-location="pricing_basic"
+              data-plan="basic"
+              data-billing={billing}
+              data-addon-tier={basicTier}
+              data-currency={currency}
+              data-value={PLAN_PRICING.basic[basicTier][priceKey]}
               className="w-full bg-navy hover:bg-navy/90 text-white rounded-2xl py-3 px-4 text-center flex flex-col items-center justify-center transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo"
             >
               <span className="font-sora font-bold text-[15px]">Get Started</span>
@@ -425,6 +441,12 @@ export function PricingCards({
             {/* CTA Button with price inside */}
             <a
               href="mailto:halo@kepiai.co?subject=kepiai%20Pro"
+              data-cta-location="pricing_pro"
+              data-plan="pro"
+              data-billing={billing}
+              data-addon-tier={proTier}
+              data-currency={currency}
+              data-value={PLAN_PRICING.pro[proTier][priceKey]}
               className="w-full bg-indigo hover:bg-indigo/90 text-white rounded-2xl py-3 px-4 text-center flex flex-col items-center justify-center transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint"
             >
               <span className="font-sora font-bold text-[15px]">Get Started</span>
@@ -503,6 +525,8 @@ export function PricingCards({
             {/* CTA Button (Outline style, no price inside) */}
             <a
               href="mailto:halo@kepiai.co?subject=kepiai%20Enterprise"
+              data-cta-location="pricing_enterprise"
+              data-plan="enterprise"
               className="w-full bg-white hover:bg-paper text-navy border border-peri/30 rounded-2xl py-3.5 px-4 text-center flex items-center justify-center font-sora font-bold text-[15px] transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo"
             >
               Talk to us
