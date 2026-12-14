@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { useInView } from "framer-motion";
-import { Reveal } from "@/components/reveal";
+import { Reveal, RevealGroup } from "@/components/reveal";
 import {
   LineDraw,
   GrowBars,
@@ -158,12 +158,12 @@ export function Solutions() {
         </div>
 
         {/* 01 — Performance */}
-        <div className="grid md:grid-cols-2 gap-14 items-center mb-6">
-          <Reveal className="order-2 md:order-1">
+        <RevealGroup className="grid md:grid-cols-2 gap-14 items-center mb-6">
+          <Reveal inGroup className="order-2 md:order-1">
             <PerformanceChartVisual />
           </Reveal>
 
-          <Reveal className="order-1 md:order-2" delay={0.1}>
+          <Reveal inGroup className="order-1 md:order-2">
             <p className="font-mono text-indigo text-[11px] mb-2 tracking-[0.08em] uppercase font-semibold">
               01
             </p>
@@ -223,14 +223,14 @@ export function Solutions() {
               />
             </Link>
           </Reveal>
-        </div>
+        </RevealGroup>
 
         {/* Spacing between Performance and Report rows (connector text removed per copy-deck.md) */}
         <div className="my-16 md:my-24" aria-hidden="true" />
 
         {/* 02 — Report */}
-        <div className="grid md:grid-cols-2 gap-14 items-center">
-          <Reveal>
+        <RevealGroup className="grid md:grid-cols-2 gap-14 items-center">
+          <Reveal inGroup>
             <p className="font-mono text-indigo text-[11px] mb-2 tracking-[0.08em] uppercase font-semibold">
               02
             </p>
@@ -287,10 +287,10 @@ export function Solutions() {
             </Link>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal inGroup>
             <ReportMockVisual />
           </Reveal>
-        </div>
+        </RevealGroup>
 
         {/* 03 — Analyst Support (Dark Panel) */}
         <Reveal className="mt-14 md:mt-20">

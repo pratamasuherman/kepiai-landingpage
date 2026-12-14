@@ -8,12 +8,14 @@ export interface RevealProps extends HTMLMotionProps<"div"> {
   children: ReactNode;
   className?: string;
   delay?: number;
+  inGroup?: boolean;
 }
 
 export function Reveal({
   children,
   className = "",
   delay = 0,
+  inGroup = false,
   transition,
   ...props
 }: RevealProps) {
@@ -29,10 +31,47 @@ export function Reveal({
     <motion.div
       data-reveal=""
       variants={reveal}
+      {...(inGroup
+        ? {}
+        : {
+            initial: "hidden",
+            whileInView: "visible",
+            viewport: { once: true, amount: 0.15 },
+          })}
+      transition={shouldReduceMotion ? { duration: 0 } : customTransition}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export interface RevealGroupProps extends HTMLMotionProps<"div"> {
+  children: ReactNode;
+  className?: string;
+  stagger?: number;
+}
+
+export function RevealGroup({
+  children,
+  className = "",
+  stagger = 0.1,
+  ...props
+}: RevealGroupProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.15 }}
-      transition={shouldReduceMotion ? { duration: 0 } : customTransition}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: { staggerChildren: shouldReduceMotion ? 0 : stagger },
+        },
+      }}
       className={className}
       {...props}
     >

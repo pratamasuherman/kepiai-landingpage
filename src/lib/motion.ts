@@ -16,6 +16,5 @@ export const reveal: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: defaultTransition,
   },
 };
