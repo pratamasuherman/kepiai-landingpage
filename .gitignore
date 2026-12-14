@@ -46,3 +46,4 @@ wireframe/
 out/
 out.zip
 *.zip
+.agent/

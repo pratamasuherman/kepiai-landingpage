@@ -5,6 +5,7 @@ import {
   BillingPeriod,
   Currency,
   PlanAddonState,
+  USD_EXCHANGE_RATE,
   computePrice,
 } from "@/data/pricing";
 import { Reveal } from "@/components/reveal";
@@ -524,7 +525,7 @@ export function PricingCards({
 
           <div className="flex items-center gap-3">
             <span className="text-ink/50 text-[13px] line-through font-mono">
-              {currency === "idr" ? "IDR 1,000,000 per session" : "USD 63 per session"}
+              {currency === "idr" ? "IDR 1,000,000 per session" : `USD ${Math.round(1000000 / USD_EXCHANGE_RATE)} per session`}
             </span>
             <span className="font-mono text-[11px] font-bold uppercase bg-mint/20 text-navy px-3 py-1 rounded-full">
               Free with every plan
@@ -545,7 +546,7 @@ export function PricingCards({
           </p>
           {currency === "usd" && (
             <p className="font-mono text-[11px] text-ink/70">
-              USD prices are indicative, converted at IDR 16,000 to USD 1. Invoices
+              USD prices are indicative, converted at IDR 19,000 to USD 1. Invoices
               are issued in IDR and the final amount follows the rate on the
               invoice date.
             </p>

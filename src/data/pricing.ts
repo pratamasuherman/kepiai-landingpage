@@ -13,7 +13,7 @@ export interface PlanAddonState {
   communityIntelligence: boolean;
 }
 
-export const USD_EXCHANGE_RATE = 16000;
+export const USD_EXCHANGE_RATE = 19000;
 
 export const pricingHeader = {
   eyebrow: "Pricing",
@@ -36,30 +36,30 @@ export const PLAN_PRICING: Record<
 > = {
   basic: {
     none: {
-      monthlyIdr: 2750000,
-      annualPerMonthIdr: 2500000,
+      monthlyIdr: 3330000,
+      annualPerMonthIdr: 2990000,
     },
     "analyst-support": {
-      monthlyIdr: 6500000,
-      annualPerMonthIdr: 5500000,
+      monthlyIdr: 7650000,
+      annualPerMonthIdr: 6499000,
     },
     "community-intelligence": {
-      monthlyIdr: 11500000,
-      annualPerMonthIdr: 8500000,
+      monthlyIdr: 13500000,
+      annualPerMonthIdr: 10500000,
     },
   },
   pro: {
     none: {
-      monthlyIdr: 4750000,
-      annualPerMonthIdr: 3750000,
+      monthlyIdr: 6350000,
+      annualPerMonthIdr: 4990000,
     },
     "analyst-support": {
-      monthlyIdr: 8500000,
-      annualPerMonthIdr: 6750000,
+      monthlyIdr: 10700000,
+      annualPerMonthIdr: 8499000,
     },
     "community-intelligence": {
-      monthlyIdr: 15750000,
-      annualPerMonthIdr: 11000000,
+      monthlyIdr: 17750000,
+      annualPerMonthIdr: 12499000,
     },
   },
 };
@@ -116,7 +116,7 @@ export function computePrice(
       buttonSubtext: `${formattedCurrent}/mo per brand`,
     };
   } else {
-    // USD conversion at rate 1 USD = IDR 16,000, rounded to nearest whole unit
+    // USD conversion at rate 1 USD = IDR 19,000, rounded to nearest whole unit
     const monthlyUsd = Math.round(monthlyIdr / USD_EXCHANGE_RATE);
     const annualPerMonthUsd = Math.round(annualPerMonthIdr / USD_EXCHANGE_RATE);
     const annualTotalUsd = Math.round(annualTotalIdr / USD_EXCHANGE_RATE);
